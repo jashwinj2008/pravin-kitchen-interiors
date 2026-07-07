@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Pravin Kitchen and Interiors — Our Work</title>
+  <meta name="description" content="Browse our portfolio of completed interior design projects — modular kitchens, living rooms, bedrooms, and bathrooms across Tamil Nadu.">
+  <meta name="theme-color" content="#0f2e1a">
+  <link rel="canonical" href="https://pravinkitcheninteriors.com/portfolio">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- Global Controller -->
+  <script src="assets/js/main.js" defer></script>
+  <style>
+    /* ---- Page-specific overrides ---- */
+    .page-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .page-hero-left h1 { font-size: clamp(3rem, 6vw, 6.5rem); color: var(--color-text-inverse); margin-bottom: 24px; }
+    .page-hero-left h1 em { font-style: italic; color: var(--color-text-brand-lt); }
+    .page-hero-left p { font-size: var(--text-body); color: rgba(255,255,255,0.6); max-width: 420px; line-height: 1.75; }
+    .page-hero-right { display: flex; flex-direction: column; gap: 24px; }
+    .hero-stats { display: flex; gap: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hero-stat-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 300; color: var(--color-text-inverse); line-height: 1; }
+    .hero-stat-num em { font-style: normal; font-size: 0.55em; vertical-align: super; color: var(--color-text-brand-lt); }
+    .hero-stat-lbl { font-family: var(--font-sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+    /* ---- Filter Tabs ---- */
+    .filter-bar {
+      padding: 56px 0 0;
+      background: var(--color-surface-base);
+      position: sticky;
+      top: var(--layout-nav-h);
+      z-index: 100;
+      border-bottom: 1px solid var(--color-border-base);
+    }
+    .filter-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .filter-tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      font-family: var(--font-sans);
+      font-size: var(--text-caption);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      color: var(--color-text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+      cursor: pointer;
+      white-space: nowrap;
+      background: none;
+    }
+    .filter-tab:hover { color: var(--color-brand-primary); }
+    .filter-tab.active { color: var(--color-brand-primary); border-bottom-color: var(--color-brand-primary); }
+    .filter-count {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---- Masonry Grid ---- */
+    .gallery {
+      padding: var(--space-section-y) 0;
+      background: var(--color-surface-base);
+    }
+    .masonry {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--card-radius);
+      cursor: pointer;
+      will-change: transform, opacity;
+    }
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      transition: transform 700ms var(--primitive-ease-out);
+    }
+    .masonry-item:hover img { transform: scale(1.06); }
+
+    .masonry-item.hidden { display: none; }
+
+    /* Card overlay */
+    .masonry-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(8,20,13,0.0);
+      transition: background-color var(--transition-slow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+    .masonry-item:hover .masonry-overlay { background-color: rgba(8,20,13,0.6); }
+
+    .masonry-info {
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform var(--transition-medium), opacity var(--transition-medium);
+    }
+    .masonry-item:hover .masonry-info { transform: translateY(0); opacity: 1; }
+
+    .masonry-tag {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-brand-lt);
+      margin-bottom: 4px;
+    }
+    .masonry-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--color-text-inverse);
+      line-height: 1.15;
+    }
+    .masonry-loc {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Expand icon */
+    .masonry-expand {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity var(--transition-medium), transform var(--transition-medium);
+    }
+    .masonry-expand svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .masonry-item:hover .masonry-expand { opacity: 1; transform: scale(1); }
+
+    /* ---- Lightbox ---- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,22,12,0.96);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 0;
+      background: var(--color-surface-ink);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      max-height: 90vh;
+    }
+    .lightbox-img { width: 100%; height: 100%; object-fit: cover; min-height: 500px; }
+    .lightbox-meta {
+      padding: 52px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--color-surface-ink);
+    }
+    .lightbox-category {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-brand-lt);
+      margin-bottom: 14px;
+    }
+    .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--color-text-inverse);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .lightbox-loc {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+      margin-bottom: 32px;
+    }
+    .lightbox-divider { width: 40px; height: 1px; background: rgba(255,255,255,0.12); margin-bottom: 28px; }
+    .lightbox-detail { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.75; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+    .lightbox-close svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.7); fill: none; stroke-width: 2; stroke-linecap: round; }
+    .lightbox-nav {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      display: flex; gap: 10px;
+    }
+    .lb-arr {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .lb-arr:hover { background: var(--color-brand-primary); border-color: var(--color-brand-primary); }
+    .lb-arr svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.7); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---- Featured Project Strip ---- */
+    .featured {
+      padding: var(--space-section-y) 0;
+      background: var(--color-surface-warm);
+    }
+    .featured-head { text-align: center; margin-bottom: 72px; }
+    .featured-head h2 { font-size: clamp(2.8rem, 4.5vw, 5rem); color: var(--color-text-primary); }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .featured-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--card-radius);
+      cursor: pointer;
+    }
+    .featured-card img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      transition: transform 700ms var(--primitive-ease-out);
+    }
+    .featured-card:hover img { transform: scale(1.05); }
+    .featured-card-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      background-color: rgba(8,20,13,0.5);
+    }
+    .featured-card-tag {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-brand-lt);
+      margin-bottom: 6px;
+    }
+    .featured-card-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--color-text-inverse);
+      line-height: 1.1;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1100px) {
+      .page-hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .masonry { columns: 2; }
+      .featured-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .page-hero { padding-top: calc(var(--layout-nav-h) + 40px); padding-bottom: 56px; }
+      .filter-bar { position: static; }
+      .masonry { columns: 1; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-card img { height: 300px; }
+      .lightbox-inner { grid-template-columns: 1fr; }
+      .lightbox-meta { padding: 32px 24px; }
+      .lightbox-img { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="Pravin Kitchen and Interiors — home">
+        <span class="nav-logo-name">PRAVIN</span>
+        <span class="nav-logo-sub">Kitchen &amp; Interiors</span>
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#testimonials">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="#quote" class="btn btn-green nav-cta">Get a Free Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="index.html#testimonials">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <a href="#quote" class="btn btn-green">Get a Free Quote</a>
+  </nav>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero" aria-labelledby="portfolio-h" style="background-image: url('https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1600&q=80');">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">&#8594;</span>
+          <span aria-current="page">Portfolio</span>
+        </nav>
+        <div class="page-hero-inner">
+          <div class="page-hero-left js-reveal-l">
+            <span class="eyebrow eyebrow--light">Our Work</span>
+            <h1 class="display" id="portfolio-h">500+ Spaces.<br><em>Each One Unique.</em></h1>
+            <p>Every project is a partnership. Browse our curated portfolio of completed homes — each reflecting a family's unique story, taste, and life.</p>
+          </div>
+          <div class="page-hero-right js-reveal-r">
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-num">500<em>+</em></div>
+                <div class="hero-stat-lbl">Projects</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">4<em>+</em></div>
+                <div class="hero-stat-lbl">Service Types</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">5<em>+</em></div>
+                <div class="hero-stat-lbl">Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" id="filterBar" role="navigation" aria-label="Portfolio filter">
+      <div class="container">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all"   role="tab" aria-selected="true">All Work</button>
+          <button class="filter-tab"         data-filter="kitchen"  role="tab" aria-selected="false">Kitchens</button>
+          <button class="filter-tab"         data-filter="living"   role="tab" aria-selected="false">Living Rooms</button>
+          <button class="filter-tab"         data-filter="bedroom"  role="tab" aria-selected="false">Bedrooms</button>
+          <button class="filter-tab"         data-filter="bathroom" role="tab" aria-selected="false">Bathrooms</button>
+        </div>
+        <span class="filter-count" id="filterCount" aria-live="polite">Showing 12 projects</span>
+      </div>
+    </div>
+
+    <!-- MASONRY GALLERY -->
+    <section class="gallery" aria-labelledby="gallery-h">
+      <div class="container">
+        <h2 class="sr-only" id="gallery-h">Project gallery</h2>
+        <div class="masonry" id="masonry" role="list">
+
+          <!-- Kitchen 1 -->
+          <div class="masonry-item js-reveal" data-category="kitchen" role="listitem"
+               data-title="The Ramesh Residence — Kitchen"
+               data-tag="Modular Kitchen" data-loc="Azhagiamandapam, Tamil Nadu"
+               data-detail="Dark-green shaker cabinets with brushed gold pulls, Calacatta quartz countertops, integrated Bosch appliances, and custom open shelving.">
+            <img src="assets/images/kitchen.png" alt="Premium dark-green modular kitchen with gold hardware" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Kitchen</div>
+                <div class="masonry-title">The Ramesh Residence</div>
+                <div class="masonry-loc">Azhagiamandapam</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bedroom 1 -->
+          <div class="masonry-item js-reveal" data-category="bedroom" role="listitem"
+               data-title="The Arjun Villa — Master Bedroom"
+               data-tag="Bedroom" data-loc="Tamil Nadu"
+               data-detail="Sage-green vertical panel wall, custom bouclé-upholstered headboard, integrated bedside niches with warm brass pendants, and bespoke walnut-finish wardrobes.">
+            <img src="assets/images/bedroom.png" alt="Sage-green panelled master bedroom with warm brass pendants" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Bedroom</div>
+                <div class="masonry-title">The Arjun Villa</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Living 1 -->
+          <div class="masonry-item js-reveal" data-category="living" role="listitem"
+               data-title="The Lakshmi Home — Living Room"
+               data-tag="Living Room" data-loc="Tamil Nadu"
+               data-detail="Cream bouclé sofa arrangement, fluted TV wall in warm oak veneer, Italian marble flooring, and layered cove lighting in a POP false ceiling.">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80&auto=format&fit=crop" alt="Elegant living room with layered textures and cove lighting" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Living Room</div>
+                <div class="masonry-title">The Lakshmi Home</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bathroom 1 -->
+          <div class="masonry-item js-reveal" data-category="bathroom" role="listitem"
+               data-title="The Selvam Penthouse — Bathroom"
+               data-tag="Bathroom" data-loc="Tamil Nadu"
+               data-detail="Freestanding white soaking tub, large-format Statuario marble wall tiles, brushed-gold fixtures from Jaquar, and custom backlit vanity mirror.">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80&auto=format&fit=crop" alt="Spa-inspired bathroom with marble and gold fixtures" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Bathroom</div>
+                <div class="masonry-title">The Selvam Penthouse</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Living 2 -->
+          <div class="masonry-item js-reveal" data-category="living" role="listitem"
+               data-title="The Murugan Residence — Living & Dining"
+               data-tag="Living Room" data-loc="Tamil Nadu"
+               data-detail="Open-plan living and dining with a stone-cladded feature wall, bespoke wooden partition, and sculptural floor lamp as the focal piece.">
+            <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80&auto=format&fit=crop" alt="Open-plan living and dining area with stone wall" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Living Room</div>
+                <div class="masonry-title">The Murugan Residence</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kitchen 2 -->
+          <div class="masonry-item js-reveal" data-category="kitchen" role="listitem"
+               data-title="The Priya Villa — Kitchen & Dining"
+               data-tag="Modular Kitchen" data-loc="Tamil Nadu"
+               data-detail="Contemporary kitchen with handleless push-to-open cabinets in matte slate, engineered stone island, and pendant lighting over the breakfast counter.">
+            <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80&auto=format&fit=crop" alt="Contemporary handleless kitchen with stone island" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Kitchen</div>
+                <div class="masonry-title">The Priya Villa</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bedroom 2 -->
+          <div class="masonry-item js-reveal" data-category="bedroom" role="listitem"
+               data-title="The Nair Residence — Master Suite"
+               data-tag="Bedroom" data-loc="Tamil Nadu"
+               data-detail="Full-suite master bedroom with walk-in wardrobe, dedicated vanity nook, cane-weave accent wall, and layered ambient lighting system.">
+            <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=80&auto=format&fit=crop" alt="Master bedroom with walk-in wardrobe and cane-weave wall" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Bedroom</div>
+                <div class="masonry-title">The Nair Residence</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bathroom 2 -->
+          <div class="masonry-item js-reveal" data-category="bathroom" role="listitem"
+               data-title="The Krishnan Home — Master Bath"
+               data-tag="Bathroom" data-loc="Tamil Nadu"
+               data-detail="Dual-vanity bathroom with floating teak cabinets, rain shower enclosure, hexagonal floor mosaic, and recessed niche shelving.">
+            <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80&auto=format&fit=crop" alt="Dual-vanity bathroom with rain shower and teak vanity" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Bathroom</div>
+                <div class="masonry-title">The Krishnan Home</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Living 3 -->
+          <div class="masonry-item js-reveal" data-category="living" role="listitem"
+               data-title="The Sundar Apartment — Living Room"
+               data-tag="Living Room" data-loc="Tamil Nadu"
+               data-detail="Apartment-scale living room with modular sofa, custom joinery entertainment unit, and floor-to-ceiling curtains in warm ivory linen.">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80&auto=format&fit=crop" alt="Modular sofa living room with warm curtains" loading="lazy">
+            <div class="masonry-overlay">
+              <div class="masonry-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+              <div class="masonry-info">
+                <div class="masonry-tag">Living Room</div>
+                <div class="masonry-title">The Sundar Apartment</div>
+                <div class="masonry-loc">Tamil Nadu</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact" aria-labelledby="cta-h">
+      <div class="container">
+        <span class="eyebrow eyebrow--light">Your Home Awaits</span>
+        <h2 class="display" id="cta-h">Inspired? Let's Create<br>Yours <em>Together.</em></h2>
+        <p>Your home could be our next masterpiece. Book a free consultation and let's begin your transformation.</p>
+        <a href="contact.html" class="btn btn-white">Book a Free Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project detail">
+    <div class="lightbox-inner">
+      <img src="" alt="" class="lightbox-img" id="lbImg">
+      <div class="lightbox-meta">
+        <div class="lightbox-category" id="lbCat"></div>
+        <h2 class="lightbox-title" id="lbTitle"></h2>
+        <p class="lightbox-loc" id="lbLoc"></p>
+        <div class="lightbox-divider"></div>
+        <p class="lightbox-detail" id="lbDetail"></p>
+      </div>
+      <button class="lightbox-close" id="lbClose" aria-label="Close lightbox">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="lightbox-nav">
+        <button class="lb-arr" id="lbPrev" aria-label="Previous project">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="lb-arr" id="lbNext" aria-label="Next project">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand-name">PRAVIN</span>
+          <span class="footer-brand-sub">Kitchen &amp; Interiors</span>
+          <p class="footer-tagline">"Crafted for the Way You Live"</p>
+          <p class="footer-desc">Premium full-home interior design and execution in Tamil Nadu.</p>
+          <div class="footer-socials">
+            <a href="#" class="soc" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="soc" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html#kitchen">Kitchens</a></li><li><a href="services.html#living">Living Rooms</a></li><li><a href="services.html#bedroom">Bedrooms</a></li><li><a href="services.html#bathroom">Bathrooms</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#testimonials">Reviews</a></li><li><a href="contact.html">Quote</a></li></ul></div>
+        <div class="footer-col"><h4>Find Us</h4><address class="footer-addr">Pravin Kitchen and Interiors<br>Azhagiamandapam,<br>Tamil Nadu, India<br><br><a href="tel:+919876543210">+91 98765 43210</a><br><a href="mailto:hello@pravinkitchen.com">hello@pravinkitchen.com</a></address></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2025 Pravin Kitchen and Interiors. All rights reserved.</p>
+        <p class="footer-copy">Azhagiamandapam, Tamil Nadu, India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function () {
+      /* Nav */
+      const nav = document.getElementById('nav');
+      window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', window.scrollY > 64), { passive: true });
+      nav.classList.toggle('is-scrolled', window.scrollY > 64);
+
+      /* Hamburger */
+      const ham = document.getElementById('hamburger');
+      const mob = document.getElementById('mobileNav');
+      let open = false;
+      ham.addEventListener('click', () => {
+        open = !open;
+        ham.classList.toggle('open', open);
+        ham.setAttribute('aria-expanded', open);
+        mob.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+      mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        open = false; ham.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow = '';
+      }));
+
+      /* GSAP */
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.js-reveal').forEach(el => gsap.to(el, { opacity:1, y:0, duration:1, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%' } }));
+        gsap.utils.toArray('.js-reveal-l').forEach(el => gsap.to(el, { opacity:1, x:0, duration:1, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%' } }));
+        gsap.utils.toArray('.js-reveal-r').forEach(el => gsap.to(el, { opacity:1, x:0, duration:1, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%' } }));
+        gsap.set('.cta h2, .cta p, .cta .btn', { opacity:0, y:40 });
+        gsap.to('.cta h2, .cta p, .cta .btn', { opacity:1, y:0, duration:0.9, stagger:0.15, ease:'power2.out', scrollTrigger:{ trigger:'.cta', start:'top 78%' } });
+      }
+
+      /* Filter tabs */
+      const tabs   = document.querySelectorAll('.filter-tab');
+      const items  = document.querySelectorAll('.masonry-item');
+      const count  = document.getElementById('filterCount');
+
+      function applyFilter(filter) {
+        let visible = 0;
+        items.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        count.textContent = `Showing ${visible} project${visible !== 1 ? 's' : ''}`;
+        tabs.forEach(t => {
+          const on = t.dataset.filter === filter;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on);
+        });
+      }
+      tabs.forEach(t => t.addEventListener('click', () => applyFilter(t.dataset.filter)));
+
+      /* Lightbox */
+      const lb      = document.getElementById('lightbox');
+      const lbImg   = document.getElementById('lbImg');
+      const lbCat   = document.getElementById('lbCat');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbLoc   = document.getElementById('lbLoc');
+      const lbDetail= document.getElementById('lbDetail');
+
+      let activeItems = [];
+      let lbIdx = 0;
+
+      function openLb(el) {
+        activeItems = Array.from(document.querySelectorAll('.masonry-item:not(.hidden)'));
+        lbIdx = activeItems.indexOf(el);
+        showLb(lbIdx);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function showLb(idx) {
+        const el  = activeItems[idx];
+        const img = el.querySelector('img');
+        lbImg.src          = img.src;
+        lbImg.alt          = img.alt;
+        lbCat.textContent  = el.dataset.tag;
+        lbTitle.textContent= el.dataset.title;
+        lbLoc.textContent  = el.dataset.loc;
+        lbDetail.textContent = el.dataset.detail;
+      }
+
+      function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+
+      items.forEach(el => el.addEventListener('click', () => openLb(el)));
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + activeItems.length) % activeItems.length; showLb(lbIdx); });
+      document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx + 1) % activeItems.length;  showLb(lbIdx); });
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft')  { lbIdx = (lbIdx - 1 + activeItems.length) % activeItems.length; showLb(lbIdx); }
+        if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % activeItems.length; showLb(lbIdx); }
+      });
+    });
+  </script>
+</body>
+</html>

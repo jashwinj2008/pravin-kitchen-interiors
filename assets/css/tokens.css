@@ -1,0 +1,247 @@
+/* ================================================================
+   PRAVIN KITCHEN & INTERIORS — DESIGN TOKEN SYSTEM
+   Three-layer architecture: Primitive → Semantic → Component
+   Single source of truth — imported by ALL pages
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   LAYER 1: PRIMITIVE TOKENS (raw values, never used directly)
+---------------------------------------------------------------- */
+:root {
+
+  /* --- Color Primitives --- */
+  --primitive-green-950: #061409;
+  --primitive-green-900: #0f2e1a;
+  --primitive-green-800: #184d2a;
+  --primitive-green-700: #1e5c34;
+  --primitive-green-600: #256b3c;
+  --primitive-green-500: #2d8653;
+  --primitive-green-400: #52a673;
+  --primitive-green-300: #7dbf96;
+  --primitive-green-200: #b3d9c1;
+  --primitive-green-100: #e8f5ed;
+  --primitive-green-050: #f2faf5;
+
+  --primitive-neutral-950: #080e09;
+  --primitive-neutral-900: #111810;
+  --primitive-neutral-800: #1a2219;
+  --primitive-neutral-700: #2d3530;
+  --primitive-neutral-600: #3d4840;
+  --primitive-neutral-500: #4a5550;
+  --primitive-neutral-400: #6a7870;
+  --primitive-neutral-300: #7a8580;
+  --primitive-neutral-200: #aaB5b0;
+  --primitive-neutral-100: #d4dbd6;
+  --primitive-neutral-050: #ede9e2;
+  --primitive-neutral-000: #f8f5f0;
+
+  --primitive-white: #ffffff;
+  --primitive-cream: #f8f5f0;
+  --primitive-stone: #ede9e2;
+
+  /* --- Typography Primitives --- */
+  --primitive-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --primitive-font-sans:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --primitive-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* --- Spacing Primitives (4px base grid) --- */
+  --primitive-space-1:   4px;
+  --primitive-space-2:   8px;
+  --primitive-space-3:   12px;
+  --primitive-space-4:   16px;
+  --primitive-space-5:   20px;
+  --primitive-space-6:   24px;
+  --primitive-space-8:   32px;
+  --primitive-space-10:  40px;
+  --primitive-space-12:  48px;
+  --primitive-space-14:  56px;
+  --primitive-space-16:  64px;
+  --primitive-space-20:  80px;
+  --primitive-space-24:  96px;
+  --primitive-space-28: 112px;
+  --primitive-space-32: 128px;
+
+  /* --- Typography Scale (Major Third — 1.250) --- */
+  --primitive-text-xs:   0.64rem;  /* 10.24px */
+  --primitive-text-sm:   0.8rem;   /* 12.8px  */
+  --primitive-text-base: 1rem;     /* 16px    */
+  --primitive-text-lg:   1.25rem;  /* 20px    */
+  --primitive-text-xl:   1.563rem; /* 25px    */
+  --primitive-text-2xl:  1.953rem; /* 31px    */
+  --primitive-text-3xl:  2.441rem; /* 39px    */
+  --primitive-text-4xl:  3.052rem; /* 49px    */
+  --primitive-text-5xl:  3.815rem; /* 61px    */
+  --primitive-text-6xl:  4.768rem; /* 76px    */
+
+  /* --- Motion Primitives --- */
+  --primitive-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --primitive-ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --primitive-ease-in:       cubic-bezier(0.4, 0, 1, 1);
+  --primitive-ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Duration Primitives --- */
+  --primitive-dur-instant: 80ms;
+  --primitive-dur-fast:    180ms;
+  --primitive-dur-medium:  380ms;
+  --primitive-dur-slow:    650ms;
+  --primitive-dur-xslow:   1000ms;
+
+  /* --- Radius Primitives --- */
+  --primitive-radius-none: 0;
+  --primitive-radius-sm:   2px;
+  --primitive-radius-md:   4px;
+  --primitive-radius-lg:   8px;
+  --primitive-radius-full: 9999px;
+
+  /* --- Shadow Primitives --- */
+  --primitive-shadow-sm:  0 1px 4px rgba(0,0,0,0.07);
+  --primitive-shadow-md:  0 4px 16px rgba(0,0,0,0.09);
+  --primitive-shadow-lg:  0 8px 32px rgba(0,0,0,0.10);
+  --primitive-shadow-xl:  0 16px 56px rgba(0,0,0,0.12);
+  --primitive-shadow-green-sm: 0 4px 20px rgba(30,92,52,0.10);
+  --primitive-shadow-green-lg: 0 16px 56px rgba(30,92,52,0.14);
+}
+
+/* ----------------------------------------------------------------
+   LAYER 2: SEMANTIC TOKENS (purpose-mapped aliases)
+---------------------------------------------------------------- */
+:root {
+
+  /* --- Colour: Brand --- */
+  --color-brand-darkest: var(--primitive-green-900);
+  --color-brand-dark:    var(--primitive-green-800);
+  --color-brand-primary: var(--primitive-green-700);
+  --color-brand-mid:     var(--primitive-green-600);
+  --color-brand-accent:  var(--primitive-green-500);
+  --color-brand-soft:    var(--primitive-green-400);
+  --color-brand-muted:   var(--primitive-green-300);
+  --color-brand-subtle:  var(--primitive-green-200);
+  --color-brand-pale:    var(--primitive-green-100);
+  --color-brand-ghost:   var(--primitive-green-050);
+
+  /* --- Colour: Surface --- */
+  --color-surface-base:  var(--primitive-white);
+  --color-surface-warm:  var(--primitive-cream);
+  --color-surface-stone: var(--primitive-stone);
+  --color-surface-dark:  var(--primitive-green-900);
+  --color-surface-ink:   var(--primitive-neutral-900);
+
+  /* --- Colour: Text --- */
+  --color-text-primary:  var(--primitive-neutral-900);
+  --color-text-secondary:var(--primitive-neutral-500);
+  --color-text-tertiary: var(--primitive-neutral-300);
+  --color-text-inverse:  var(--primitive-white);
+  --color-text-brand:    var(--primitive-green-700);
+  --color-text-brand-lt: var(--primitive-green-300);
+
+  /* --- Colour: Border --- */
+  --color-border-base:   var(--primitive-neutral-050);
+  --color-border-light:  rgba(255,255,255,0.10);
+  --color-border-brand:  var(--primitive-green-300);
+
+  /* --- Typography: Role --- */
+  --font-display: var(--primitive-font-display);
+  --font-sans:    var(--primitive-font-sans);
+  --font-body:    var(--primitive-font-body);
+
+  /* --- Typography: Scale aliases --- */
+  --text-eyebrow:  var(--primitive-text-xs);
+  --text-caption:  var(--primitive-text-sm);
+  --text-body:     var(--primitive-text-base);
+  --text-body-lg:  var(--primitive-text-lg);
+  --text-h5:       var(--primitive-text-xl);
+  --text-h4:       var(--primitive-text-2xl);
+  --text-h3:       var(--primitive-text-3xl);
+  --text-h2:       var(--primitive-text-4xl);
+  --text-h1:       var(--primitive-text-5xl);
+  --text-display:  var(--primitive-text-6xl);
+
+  /* --- Spacing: Layout --- */
+  --space-section-y:    var(--primitive-space-32);   /* 128px section padding */
+  --space-section-y-md: var(--primitive-space-24);   /* 96px  tablet */
+  --space-section-y-sm: var(--primitive-space-16);   /* 64px  mobile */
+  --space-container-x:  var(--primitive-space-12);   /* 48px  container gutter */
+  --space-container-x-sm: var(--primitive-space-5);  /* 20px  mobile gutter */
+  --space-grid-gap:     var(--primitive-space-6);    /* 24px  grid gap */
+  --space-card-pad:     var(--primitive-space-12);   /* 48px  card padding */
+
+  /* --- Layout --- */
+  --layout-max-w:  1360px;
+  --layout-nav-h:  80px;
+  --layout-nav-h-sm: 68px;
+
+  /* --- Motion: Semantic --- */
+  --transition-fast:    var(--primitive-dur-fast)   var(--primitive-ease-standard);
+  --transition-medium:  var(--primitive-dur-medium) var(--primitive-ease-out);
+  --transition-slow:    var(--primitive-dur-slow)   var(--primitive-ease-out);
+  --transition-spring:  var(--primitive-dur-slow)   var(--primitive-ease-spring);
+
+  /* --- Shadow: Semantic --- */
+  --shadow-card:       var(--primitive-shadow-lg);
+  --shadow-card-hover: var(--primitive-shadow-green-lg);
+  --shadow-nav:        0 1px 0 var(--color-border-light);
+}
+
+/* ----------------------------------------------------------------
+   LAYER 3: COMPONENT TOKENS (per-component overrides)
+---------------------------------------------------------------- */
+:root {
+
+  /* Nav */
+  --nav-bg:             transparent;
+  --nav-bg-scrolled:    var(--color-brand-darkest);
+  --nav-height:         var(--layout-nav-h);
+  --nav-link-color:     rgba(255,255,255,0.78);
+  --nav-link-hover:     var(--primitive-white);
+  --nav-underline:      var(--color-brand-muted);
+
+  /* Button — Primary */
+  --btn-primary-bg:           var(--color-brand-primary);
+  --btn-primary-bg-hover:     var(--color-brand-dark);
+  --btn-primary-text:         var(--color-text-inverse);
+  --btn-primary-border:       var(--color-brand-primary);
+
+  /* Button — Ghost Dark */
+  --btn-ghost-dark-text:      var(--color-brand-primary);
+  --btn-ghost-dark-border:    var(--color-brand-soft);
+  --btn-ghost-dark-text-hover: var(--color-text-inverse);
+  --btn-ghost-dark-bg-hover:  var(--color-brand-primary);
+
+  /* Button — Ghost Light (on dark bg) */
+  --btn-ghost-light-text:     var(--color-text-inverse);
+  --btn-ghost-light-border:   rgba(255,255,255,0.55);
+  --btn-ghost-light-border-hover: var(--primitive-white);
+
+  /* Button — White */
+  --btn-white-bg:      var(--color-surface-base);
+  --btn-white-text:    var(--color-brand-darkest);
+  --btn-white-bg-hover: var(--color-brand-pale);
+
+  /* Card */
+  --card-bg:           var(--color-surface-base);
+  --card-border:       var(--color-border-base);
+  --card-radius:       var(--primitive-radius-sm);
+  --card-shadow:       none;
+  --card-shadow-hover: var(--shadow-card-hover);
+
+  /* Tag / Eyebrow */
+  --eyebrow-color:     var(--color-brand-accent);
+  --eyebrow-spacing:   0.22em;
+
+  /* Feature Check Circle */
+  --feature-check-bg:  var(--color-brand-pale);
+  --feature-check-icon: var(--color-brand-primary);
+
+  /* Badge (image overlay) */
+  --badge-bg:          var(--color-surface-dark);
+  --badge-icon-stroke: var(--color-brand-muted);
+  --badge-text:        rgba(255,255,255,0.9);
+
+  /* Chip / Tag pill */
+  --chip-bg:           var(--color-brand-pale);
+  --chip-text:         var(--color-brand-primary);
+  --chip-border:       var(--color-brand-subtle);
+
+  /* Dot separator (marquee) */
+  --dot-bg:            var(--color-brand-soft);
+}
